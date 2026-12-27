@@ -173,7 +173,7 @@ if command -v systemctl &>/dev/null; then
     cat > /etc/systemd/system/rdns-client.service <<'EOF_RDNS_SVC'
 [Unit]
 Description=rdns-client (decision node: split DNS + SNI traffic router)
-Documentation=https://github.com/kcepu877/rdns
+Documentation=https://github.com/vpnauto/rdns
 After=network-online.target
 Wants=network-online.target
 
@@ -229,7 +229,7 @@ if [[ "$NEED_RDNS_CLIENT_UPDATE" == "true" ]]; then
     else
       print_info "Installing static rdns-client binary (v0.2.1)..."
       curl -sSL --connect-timeout 10 --max-time 30 -o /usr/local/bin/rdns-client \
-        "https://github.com/kcepu877/rdns/releases/download/v0.2.1/rdns-client-linux-${R_ARCH}" 2>/dev/null || true
+        "https://github.com/vpnauto/rdns/releases/download/v0.2.1/rdns-client-linux-${R_ARCH}" 2>/dev/null || true
       chmod 755 /usr/local/bin/rdns-client 2>/dev/null || true
     fi
   fi

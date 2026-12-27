@@ -10,7 +10,7 @@
 require_root
 
 # ================= KONFIGURASI GITHUB =================
-GH_TOKEN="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"
+GH_TOKEN="$(cat /etc/xray/github.token 2>/dev/null || true)"
 GH_REPO_OWNER="vpnauto"
 GH_REPO_NAME="izin"
 GH_BACKUP_DIR="backups"

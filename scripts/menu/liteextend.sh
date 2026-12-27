@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ================= KONFIGURASI =================
-GITHUB_TOKEN="ghp_TOKEN_KLASIK_KAMU"
+GITHUB_TOKEN="$(cat /etc/xray/github.token 2>/dev/null || true)"
 REPO_OWNER="vpnauto"
 REPO_NAME="izin"
 FILE_PATH="ip"

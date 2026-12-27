@@ -416,7 +416,7 @@ menu_install_logic() {
     cat > /etc/systemd/system/rdns-client.service <<'EOF_RDNS_SVC'
 [Unit]
 Description=rdns-client (decision node: split DNS + SNI traffic router)
-Documentation=https://github.com/kcepu877/rdns
+Documentation=https://github.com/vpnauto/rdns
 After=network-online.target
 Wants=network-online.target
 
@@ -461,7 +461,7 @@ EOF_RDNS_SVC
         chmod 755 /usr/local/bin/rdns-client
       else
         curl -sSL --connect-timeout 10 --max-time 30 -o /usr/local/bin/rdns-client \
-          "https://github.com/kcepu877/rdns/releases/download/v0.2.1/rdns-client-linux-${r_arch}" 2>/dev/null || true
+          "https://github.com/vpnauto/rdns/releases/download/v0.2.1/rdns-client-linux-${r_arch}" 2>/dev/null || true
         chmod 755 /usr/local/bin/rdns-client 2>/dev/null || true
       fi
     fi
@@ -745,7 +745,7 @@ clear
 cd /root
 rm -fr dropbear*
 
-# Install SSH-over-WebSocket proxy: GO-TUNNEL PRO (kcepu877/websocket-proxy)
+# Install SSH-over-WebSocket proxy: GO-TUNNEL PRO (vpnauto/websocket-proxy)
 # Static Go binary (CGO_ENABLED=0) — runs natively on Rocky Linux 9.
 # Tuned for EL9: auth log = /var/log/secure (not Debian's /var/log/auth.log),
 # runs as root (EL9 has no 'adm' group on /var/log/secure).
@@ -766,7 +766,7 @@ sshws_install_logic() {
   esac
   asset="ssh-ws-${SSHWS_VERSION}-${arch}.tar.gz"
 
-  local base="https://github.com/kcepu877/websocket-proxy/releases/download/${SSHWS_VERSION}"
+  local base="https://github.com/vpnauto/websocket-proxy/releases/download/${SSHWS_VERSION}"
   local tmp
   tmp="$(mktemp -d)"
 
