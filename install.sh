@@ -2394,7 +2394,7 @@ ovpn_install_logic() {
   mkdir -p $WEB_DIR
   mkdir -p $EASYRSA_DIR
   mkdir -p /etc/openvpn/server
-  cp -r /usr/share/easy-rsa/3/* $EASYRSA_DIR/
+  cp -r /usr/share/easy-rsa/$([ -d /usr/share/easy-rsa/3 ] && echo 3)/* $EASYRSA_DIR/
   cd $EASYRSA_DIR
 
   # Non-interactive PKI: batch mode + pre-filled fields so certificate
