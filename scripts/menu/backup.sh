@@ -10,7 +10,7 @@
 require_root
 
 # ================= KONFIGURASI GITHUB =================
-GH_TOKEN="ghp_TOKEN_KLASIK_KAMU"
+GH_TOKEN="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"
 GH_REPO_OWNER="vpnauto"
 GH_REPO_NAME="izin"
 GH_BACKUP_DIR="backups"
